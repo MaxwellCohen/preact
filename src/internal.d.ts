@@ -35,8 +35,20 @@ export interface Options extends preact.Options {
 	_render?(vnode: VNode): void;
 	/** Attach a hook that is invoked before a hook's state is queried. */
 	_hook?(component: Component, index: number, type: HookType): void;
+	/** Attach a hook that runs the passive cleanups of unmounted components before a queued rerender. */
+	_flushEffects?(): void;
 	/** Bypass effect execution. Currenty only used in devtools for hooks inspection */
 	_skipEffects?: boolean;
+	/**
+	 * Claim a DOM range for a component about to hydrate. Returns the nodes in
+	 * the range followed by its closing marker.
+	 */
+	_claim?(
+		component: Component,
+		excessDomChildren: PreactElement[],
+		oldDom: PreactElement | null,
+		rangeEnd: (start: PreactElement, nodes?: PreactElement[]) => PreactElement
+	): PreactElement[] | void;
 	/** Attach a hook that is invoked after an error is caught in a component but before calling lifecycle hooks */
 	_catchError(
 		error: any,
